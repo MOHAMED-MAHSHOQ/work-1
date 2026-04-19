@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: service-b
+  datasource:
+      url: jdbc:postgresql://localhost:5432/authdb
+      username: postgres
+      password: mahshoq
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:9000/oauth2/jwks
+          issuer-uri: http://localhost:9000
+server:
+  port: 8080
+
+auth-server:
+  url: http://localhost:9000
